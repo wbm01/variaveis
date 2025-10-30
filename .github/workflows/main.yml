@@ -1,34 +1,32 @@
-name: Como usar variáveis de ambiente
-on:
-  workflow_dispatch:
+name: Como usar variavel de ambiente e contexto do GitHub Actions
+on: 
+    push:
+        branches: [main]
 env:
   ENV_WORKFLOW: "Valor WORKFLOW"
 jobs:
-  teste-env:
+  contextos:
     runs-on: ubuntu-latest
     env:
-      ENV_JOB: "Valor JOB teste-env"
+        ENV_JOB: "Valor JOB CONTEXT"
     steps:
-      - name: Execução
+      - name: Contexto github
         env:
-          ENV_ACTION: "Valor ACTION - Execução"
-        run: |
-          echo "$ENV_WORKFLOW"
-          echo "$ENV_JOB"
-          echo "$ENV_ACTION"
-      - name: Execução 2
+          GITHUB_CONTEXT: ${{ toJson(github) }}
+        run: echo "$GITHUB_CONTEXT"
+      - name: Contexto env
         env:
-          ENV_ACTION: "Valor ACTION - Execução 2"
-        run: |
-          echo "$ENV_WORKFLOW"
-          echo "$ENV_JOB"
-          echo "$ENV_ACTION"
-  teste-env-2:
-    runs-on: ubuntu-latest
-    env:
-      ENV_JOB: "Valor JOB segundo teste-env"
-    steps:
-      - name: Execução
-        run: |
-          echo "$ENV_WORKFLOW"
-          echo "$ENV_JOB"
+          ENV_CONTEXT: ${{ toJson(env) }}
+        run: echo "$ENV_CONTEXT"
+      - name: Contexto job
+        env:
+          JOB_CONTEXT: ${{ toJson(job) }}
+        run: echo "$JOB_CONTEXT"
+      - name: Contexto steps
+        env:
+          STEPS_CONTEXT: ${{ toJson(steps) }}
+        run: echo "$STEPS_CONTEXT"
+      - name: Contexto runner
+        env:
+          RUNNER_CONTEXT: ${{ toJson(runner) }}
+        run: echo "$RUNNER_CONTEXT"
