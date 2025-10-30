@@ -32,4 +32,3 @@ jobs:
         run: |
           echo: "$ENV_WORKFLOW"
           echo: "$ENV_JOB"
-
