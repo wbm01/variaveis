@@ -26,11 +26,10 @@ jobs:
   teste-env-2:
     runs-on: ubuntu-latest
     env:
-      ENV_JOB: "Valor JOB teste-env"
+      ENV_JOB: "Valor JOB segundo teste-env"
     steps:
       - name: Execução
-        env:
-          ENV_ACTION: "Valor ACTION - Execução"
         run: |
           echo: "$ENV_WORKFLOW"
           echo: "$ENV_JOB"
+
